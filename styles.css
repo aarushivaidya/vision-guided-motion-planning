@@ -177,27 +177,21 @@ a:focus-visible {
   margin: 0 0 1rem;
 }
 
-.stage-photo, .figure-crop {
+.stage-photo {
   position: relative;
   overflow: hidden;
   background: var(--surface);
-}
-
-.stage-photo {
   aspect-ratio: 210 / 324;
   border-radius: .55rem;
 }
 
 /* Frame each panel of the original montage while keeping the source figure intact. */
-.stage-photo img, .figure-crop img {
+.stage-photo img {
   position: absolute;
   inset: 0 auto auto 0;
   display: block;
   max-width: none;
   height: auto;
-}
-
-.stage-photo img {
   width: 500%;
   transform: translate(var(--panel-x), -16.5%);
 }
@@ -259,18 +253,19 @@ a:focus-visible {
 
 #methods .paper-figure { margin-block: 1.5rem; }
 
-.pipeline-crop { aspect-ratio: 960 / 375; }
-
-.pipeline-crop img {
-  width: 109.375%;
-  transform: translate(-4.25%, -13.6%);
+.paper-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.trajectory-crop { aspect-ratio: 390 / 435; }
-
-.trajectory-crop img {
-  width: 269.23%;
-  transform: translate(-30%, -2.8%);
+.equation {
+  margin-block: .9rem;
+  padding: .95rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+  font-size: 1.25rem;
 }
 
 figcaption {
@@ -284,11 +279,21 @@ figcaption {
   font-size: .9rem;
 }
 
-.results-grid {
+.experiment-figures {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  align-items: start;
-  gap: clamp(1rem, 4vw, 2.75rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.8rem, 2vw, 1.25rem);
+  margin-top: 1.5rem;
+}
+
+.experiment-figures img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.experiment-figures figcaption {
+  display: grid;
+  gap: .2rem;
 }
 
 .citation { border-bottom: 0; }
@@ -308,6 +313,5 @@ figcaption {
 @media (max-width: 42rem) {
   .shell { width: calc(100% - 2rem); }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.2rem; }
-  .results-grid { grid-template-columns: 1fr; }
-  .results-grid .paper-figure { width: min(100%, 25rem); margin-inline: auto; }
+  .experiment-figures { grid-template-columns: minmax(0, 25rem); justify-content: center; }
 }

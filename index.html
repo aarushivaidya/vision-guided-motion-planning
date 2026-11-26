@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A vision-guided density-based motion planner for a UFactory robotic manipulator, demonstrated on an instrument handoff in a mock operating room.">
+  <meta name="description" content="Vision-guided density-based motion planning for a six-degree-of-freedom UFactory manipulator, with obstacle avoidance experiments and a robotic instrument handoff demonstration.">
   <meta name="author" content="Aarushi Vaidya, Liz Chandler, Janine Hoelscher">
   <meta name="theme-color" content="#f7faf9">
   <title>Vision-Guided Density-Based Motion Planning | Vaidya, Chandler &amp; Hoelscher</title>
@@ -28,9 +28,10 @@
         <li>Janine Hoelscher</li>
       </ul>
       <nav class="section-links" aria-label="Project sections">
-        <a class="pill" href="#abstract">Abstract</a>
+        <a class="pill" href="#abstract">Introduction</a>
         <a class="pill" href="#methods">Methods</a>
         <a class="pill" href="#results">Results</a>
+        <a class="pill" href="#conclusions">Conclusions</a>
         <a class="pill pill-primary" href="#handoff">Handoff demonstration</a>
       </nav>
     </section>
@@ -75,44 +76,83 @@
 
     <div class="shell article">
       <section id="abstract" class="article-section" aria-labelledby="abstract-title">
-        <h2 id="abstract-title">Abstract</h2>
-        <p>Robotic instrument handoffs require a manipulator to pick up a tool and bring it to a recipient while keeping clear of nearby people and equipment. This project combines camera-based obstacle localization, density-based motion planning, and trajectory execution in a single pipeline. The planner uses a three-dimensional workspace representation to generate paths that move toward a target while steering away from unsafe regions. The manuscript illustrates the approach with a six-degree-of-freedom UFactory manipulator in a mock operating-room handoff.</p>
+        <h2 id="abstract-title">Introduction</h2>
+        <p>Robots used in surgery, rehabilitation, and laboratory automation must navigate around sensitive anatomical structures and equipment. Separating perception, planning, and control can make it harder to respond reliably when the workspace changes or is only partly known.</p>
+        <p>This work combines vision-based obstacle detection, density-based motion planning, and trajectory execution in one pipeline. A camera localizes obstacles, and the planner uses those locations to build a density field over the workspace. The gradient of the field guides the robot toward its target and around obstacles. Conventional potential fields can stall where attractive and repulsive forces cancel. The density-based navigation framework explicitly models safe and unsafe regions and provides theoretical guarantees of collision avoidance and almost-everywhere convergence under its modeling assumptions.</p>
       </section>
 
       <section id="methods" class="article-section" aria-labelledby="methods-title">
-        <h2 id="methods-title">Methods</h2>
-        <p>Camera images are used to detect and localize obstacles in the robot’s workspace. Those locations define a three-dimensional density field whose values decrease near unsafe regions and increase toward the target. For the velocity-controlled model, the density gradient gives the direction of motion. Transition regions let the planner begin steering away before the arm reaches an unsafe boundary.</p>
+        <h2 id="methods-title">Materials and methods</h2>
+        <p>The experimental setup uses a six-degree-of-freedom UFactory manipulator and an overhead RGB camera. The vision module detects obstacles in camera images and reconstructs their locations in three dimensions for the motion planner.</p>
 
         <figure class="paper-figure">
-          <div class="figure-crop pipeline-crop">
-            <img src="assets/planning-pipeline.png" width="1432" height="805" loading="lazy" alt="Six stages connect stereo vision, 3D obstacle localization, density-based planning, waypoint generation, inverse kinematics, and execution on the UFactory arm.">
-          </div>
+          <img src="assets/planning-pipeline.png" width="1431" height="570" loading="lazy" alt="Six stages connect vision sensing, 3D obstacle localization, density-based planning, waypoint generation, inverse kinematics, and execution on the UFactory arm.">
           <figcaption>
             <span>Vision-to-action pipeline</span>
             <a class="figure-link" href="assets/planning-pipeline.png">View full diagram</a>
           </figcaption>
         </figure>
 
-        <p>The planned path is sampled into waypoints. Inverse kinematics converts these waypoints into joint commands for execution in the UFactory simulation environment.</p>
+        <p>The planner models motion as a velocity-controlled system, where <var>x</var> is the robot position and <var>u</var> is the velocity input.</p>
+        <math display="block" class="equation" aria-label="The derivative of x with respect to time equals u">
+          <mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+          <mo>=</mo><mi>u</mi>
+        </math>
+        <p>The density function combines attraction to the goal with obstacle avoidance.</p>
+        <math display="block" class="equation" aria-label="Rho of x equals psi of x divided by V of x raised to alpha">
+          <mrow><mi>ρ</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo>
+          <mfrac>
+            <mrow><mi>Ψ</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
+            <msup><mrow><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>α</mi></msup>
+          </mfrac>
+        </math>
+        <p><var>V</var>(<var>x</var>) measures distance to the goal, <var>Ψ</var>(<var>x</var>) decreases toward zero near unsafe regions, and positive <var>α</var> shapes the density field. The robot takes its velocity from the positive gradient of the density.</p>
+        <math display="block" class="equation" aria-label="u equals the gradient of rho at x">
+          <mi>u</mi><mo>=</mo><mo>∇</mo><mi>ρ</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+        </math>
+        <p>Transition regions let the robot begin steering away before it reaches an unsafe boundary. Inverse kinematics converts the planned waypoints into joint commands for execution in the UFactory simulation environment.</p>
+
+        <figure class="paper-figure">
+          <img src="assets/density-function.png" width="986" height="526" loading="lazy" alt="A dashed path bends around an obstacle in the x–y plane. The corresponding density surface is low near the obstacle and peaks at the goal.">
+          <figcaption>
+            <span>Illustrative path and its corresponding density field</span>
+            <a class="figure-link" href="assets/density-function.png">View full figure</a>
+          </figcaption>
+        </figure>
       </section>
 
       <section id="results" class="article-section" aria-labelledby="results-title">
-        <h2 id="results-title">Results and outlook</h2>
-        <div class="results-grid">
-          <div>
-            <p>The example trajectory shows how the planned waypoints curve around obstacle regions between the start and goal. The manuscript reports that the manipulator maintained separation from unsafe regions in the demonstrated setup and that the transition regions helped it begin avoidance maneuvers earlier.</p>
-            <p>The paper identifies further validation on physical robotic platforms and extension to dynamic environments with human–robot interaction as future work.</p>
-          </div>
+        <h2 id="results-title">Results and discussion</h2>
+        <p>In simulation and experiments with multiple obstacles, the vision module detected and localized obstacles for the planner. The reported trajectories reached the target while maintaining separation from unsafe regions. The motions were smooth and continuous across the obstacle configurations tested. Transition regions let the robot begin avoidance maneuvers before it reached the safety boundaries.</p>
+
+        <div class="experiment-figures">
           <figure class="paper-figure">
-            <div class="figure-crop trajectory-crop">
-              <img src="assets/planned-trajectory.png" width="1432" height="805" loading="lazy" alt="Three-dimensional plot of waypoints following a curved trajectory from an orange start marker past two obstacle regions to a green goal marker.">
-            </div>
+            <img src="assets/experimental-setup.png" width="622" height="800" loading="lazy" alt="UFactory robot beside a workbench with an RGB camera mounted on a frame above it.">
             <figcaption>
-              <span>Planned 3D trajectory</span>
-              <a class="figure-link" href="assets/planned-trajectory.png">View full plot</a>
+              <a class="figure-link" href="assets/experimental-setup.png">Experimental setup</a>
+              <span>UFactory manipulator and overhead camera.</span>
+            </figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img src="assets/overhead-camera-view.png" width="585" height="728" loading="lazy" alt="Overhead camera image of the robot arm and several objects on a workbench.">
+            <figcaption>
+              <a class="figure-link" href="assets/overhead-camera-view.png">Overhead camera view</a>
+              <span>Camera input for obstacle localization.</span>
+            </figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img src="assets/healthcare-demonstration.png" width="573" height="732" loading="lazy" alt="Robot gripper positioned above an instrument tray next to a mannequin arm.">
+            <figcaption>
+              <a class="figure-link" href="assets/healthcare-demonstration.png">Healthcare-inspired demonstration</a>
+              <span>Manipulation around a mannequin arm and medical instruments.</span>
             </figcaption>
           </figure>
         </div>
+      </section>
+
+      <section id="conclusions" class="article-section" aria-labelledby="conclusions-title">
+        <h2 id="conclusions-title">Conclusions</h2>
+        <p>The study demonstrates how vision-based obstacle localization and density-guided planning can work together to generate smooth, collision-free trajectories in the tested configurations. Potential applications include robot-assisted surgery, needle insertion, rehabilitation robotics, and laboratory automation. Future work will extend validation on physical robotic platforms and examine dynamic environments with human–robot interaction.</p>
       </section>
 
       <section id="citation" class="article-section citation" aria-labelledby="citation-title">
