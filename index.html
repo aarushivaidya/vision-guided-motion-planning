@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A vision-guided density-based motion planner for a UFactory robotic manipulator, demonstrated on an instrument handoff in a mock operating room.">
+  <meta name="author" content="Aarushi Vaidya, Liz Chandler, Janine Hoelscher">
+  <meta name="theme-color" content="#f7faf9">
+  <title>Vision-Guided Density-Based Motion Planning | Vaidya, Chandler &amp; Hoelscher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="project-name" href="#top">Vision-Guided Motion Planning</a>
+      <a class="pill citation-link" href="#citation">Citation</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="title">
+      <h1 id="title">Vision-Guided <span class="title-term">Density-Based</span> Motion Planning for Safe Robotic Manipulation in Healthcare Environments</h1>
+      <ul class="authors" aria-label="Authors">
+        <li>Aarushi Vaidya</li>
+        <li>Liz Chandler</li>
+        <li>Janine Hoelscher</li>
+      </ul>
+      <nav class="section-links" aria-label="Project sections">
+        <a class="pill" href="#abstract">Abstract</a>
+        <a class="pill" href="#methods">Methods</a>
+        <a class="pill" href="#results">Results</a>
+        <a class="pill pill-primary" href="#handoff">Handoff demonstration</a>
+      </nav>
+    </section>
+
+    <section id="handoff" class="shell handoff" aria-labelledby="handoff-title">
+      <div class="handoff-heading">
+        <h2 id="handoff-title">Robotic instrument handoff</h2>
+        <p>UFactory manipulator in a mock operating room</p>
+      </div>
+      <ol class="stages">
+        <li>
+          <div class="stage-photo pickup">
+            <img src="assets/instrument-handoff.png" width="1432" height="805" alt="The gripper descends toward the instrument tray beside a patient mannequin.">
+          </div>
+          <h3>Approach and pickup</h3>
+          <p>The arm aligns its gripper with the instrument on the tray.</p>
+        </li>
+        <li>
+          <div class="stage-photo lift">
+            <img src="assets/instrument-handoff.png" width="1432" height="805" loading="lazy" alt="The arm lifts the grasped instrument above the tray.">
+          </div>
+          <h3>Secure and lift</h3>
+          <p>The gripper secures the instrument and lifts it vertically.</p>
+        </li>
+        <li>
+          <div class="stage-photo transport">
+            <img src="assets/instrument-handoff.png" width="1432" height="805" loading="lazy" alt="The arm holds the instrument overhead during transport.">
+          </div>
+          <h3>Transport</h3>
+          <p>The arm follows the planned trajectory toward the recipient.</p>
+        </li>
+        <li>
+          <div class="stage-photo release">
+            <img src="assets/instrument-handoff.png" width="1432" height="805" loading="lazy" alt="The gripper approaches the recipient's outstretched hand.">
+          </div>
+          <h3>Handoff and release</h3>
+          <p>The arm brings the instrument to the recipient and releases it.</p>
+        </li>
+      </ol>
+      <a class="figure-link" href="assets/instrument-handoff.png">View original handoff figure</a>
+    </section>
+
+    <div class="shell article">
+      <section id="abstract" class="article-section" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Robotic instrument handoffs require a manipulator to pick up a tool and bring it to a recipient while keeping clear of nearby people and equipment. This project combines camera-based obstacle localization, density-based motion planning, and trajectory execution in a single pipeline. The planner uses a three-dimensional workspace representation to generate paths that move toward a target while steering away from unsafe regions. The manuscript illustrates the approach with a six-degree-of-freedom UFactory manipulator in a mock operating-room handoff.</p>
+      </section>
+
+      <section id="methods" class="article-section" aria-labelledby="methods-title">
+        <h2 id="methods-title">Methods</h2>
+        <p>Camera images are used to detect and localize obstacles in the robot’s workspace. Those locations define a three-dimensional density field whose values decrease near unsafe regions and increase toward the target. For the velocity-controlled model, the density gradient gives the direction of motion. Transition regions let the planner begin steering away before the arm reaches an unsafe boundary.</p>
+
+        <figure class="paper-figure">
+          <div class="figure-crop pipeline-crop">
+            <img src="assets/planning-pipeline.png" width="1432" height="805" loading="lazy" alt="Six stages connect stereo vision, 3D obstacle localization, density-based planning, waypoint generation, inverse kinematics, and execution on the UFactory arm.">
+          </div>
+          <figcaption>
+            <span>Vision-to-action pipeline</span>
+            <a class="figure-link" href="assets/planning-pipeline.png">View full diagram</a>
+          </figcaption>
+        </figure>
+
+        <p>The planned path is sampled into waypoints. Inverse kinematics converts these waypoints into joint commands for execution in the UFactory simulation environment.</p>
+      </section>
+
+      <section id="results" class="article-section" aria-labelledby="results-title">
+        <h2 id="results-title">Results and outlook</h2>
+        <div class="results-grid">
+          <div>
+            <p>The example trajectory shows how the planned waypoints curve around obstacle regions between the start and goal. The manuscript reports that the manipulator maintained separation from unsafe regions in the demonstrated setup and that the transition regions helped it begin avoidance maneuvers earlier.</p>
+            <p>The paper identifies further validation on physical robotic platforms and extension to dynamic environments with human–robot interaction as future work.</p>
+          </div>
+          <figure class="paper-figure">
+            <div class="figure-crop trajectory-crop">
+              <img src="assets/planned-trajectory.png" width="1432" height="805" loading="lazy" alt="Three-dimensional plot of waypoints following a curved trajectory from an orange start marker past two obstacle regions to a green goal marker.">
+            </div>
+            <figcaption>
+              <span>Planned 3D trajectory</span>
+              <a class="figure-link" href="assets/planned-trajectory.png">View full plot</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="citation" class="article-section citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <p>Aarushi Vaidya, Liz Chandler, and Janine Hoelscher. <cite>Vision-Guided Density-Based Motion Planning for Safe Robotic Manipulation in Healthcare Environments.</cite></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Vision-Guided Motion Planning</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
