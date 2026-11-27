@@ -280,6 +280,11 @@ a:focus-visible {
 
 #methods .paper-figure { margin-block: 1.5rem; }
 
+#density-figure {
+  max-width: 648px;
+  margin-inline: auto;
+}
+
 .paper-figure img {
   display: block;
   width: 100%;

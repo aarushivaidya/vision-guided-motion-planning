@@ -112,11 +112,13 @@
         </math>
         <p>Transition regions let the robot begin steering away before it reaches an unsafe boundary. Inverse kinematics converts the planned waypoints into joint commands for execution in the UFactory simulation environment.</p>
 
-        <figure class="paper-figure">
-          <img src="assets/density-function.png" width="986" height="526" loading="lazy" alt="A dashed path bends around an obstacle in the x–y plane. The corresponding density surface is low near the obstacle and peaks at the goal.">
+        <figure id="density-figure" class="paper-figure">
+          <img src="assets/density-function.png?v=72409bbc" width="646" height="344" loading="lazy" alt="A dashed path bends around an obstacle in the x–y plane. The corresponding density surface is low near the obstacle and peaks at the goal.">
           <figcaption>
-            <span>Illustrative path and its corresponding density field</span>
-            <a class="figure-link" href="assets/density-function.png">View full figure</a>
+            <span><strong>Figure 3.</strong> Illustration of the proposed vision-guided density-based navigation framework.
+              <strong>(a)</strong> The navigation problem is defined in the two-dimensional workspace, consisting of an initial position, a target location, and an obstacle region. The dashed curve illustrates a representative collision-free trajectory around the obstacle.
+              <strong>(b)</strong> The corresponding density function <var>ρ</var>(<var>x</var>, <var>y</var>) assigns high values near the target and low values in the vicinity of obstacles, naturally generating smooth trajectories that guide the robot toward the goal while maintaining safe separation from unsafe regions. The resulting density field forms the basis for the proposed safety-aware motion planning framework and provides theoretical guarantees of almost-everywhere convergence and collision avoidance.</span>
+            <a class="figure-link" href="assets/density-function.png?v=72409bbc">View full-size Figure 3</a>
           </figcaption>
         </figure>
       </section>
